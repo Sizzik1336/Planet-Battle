@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planet Battle - Strategy Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Main Menu Screen -->
+        <div id="mainMenu" class="screen active">
+            <div class="menu-content">
+                <h1>⚔️ Planet Battle</h1>
+                <p class="subtitle">Conquer the Galaxy Through Strategy</p>
+                <button onclick="startGame()" class="btn btn-primary">New Game</button>
+                <button onclick="loadGame()" class="btn btn-secondary">Load Game</button>
+                <div class="info-box">
+                    <h3>How to Play:</h3>
+                    <ul>
+                        <li>Start with one planet</li>
+                        <li>Build alliances with other players</li>
+                        <li>Purchase power-ups to gain advantages</li>
+                        <li>Engage in turn-based combat</li>
+                        <li>Expand your territory and dominate!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <div class="player-info">
+                    <h2 id="playerName">Player 1</h2>
+                    <div class="stats">
+                        <span>💰 Credits: <span id="playerCredits">5000</span></span>
+                        <span>⚡ Power: <span id="playerPower">100</span></span>
+                        <span>🛡️ Defense: <span id="playerDefense">50</span></span>
+                    </div>
+                </div>
+                <button onclick="saveGame()" class="btn btn-small">Save Game</button>
+                <button onclick="backToMenu()" class="btn btn-small">Menu</button>
+            </div>
+
+            <div class="game-content">
+                <!-- Left Panel: Your Planets -->
+                <div class="panel planets-panel">
+                    <h3>🪐 Your Planets</h3>
+                    <div id="planetsList" class="planets-list"></div>
+                    <button onclick="openColonizeMenu()" class="btn btn-primary full-width">+ Colonize Planet</button>
+                </div>
+
+                <!-- Center: Battle Arena -->
+                <div class="panel battle-arena">
+                    <h3>⚔️ Battle Arena</h3>
+                    <div id="battleInfo" class="battle-info">
+                        <p>Select an opponent to begin battle</p>
+                    </div>
+                    <div id="battleControls" class="battle-controls" style="display: none;">
+                        <button onclick="attackOpponent()" class="btn btn-danger">Attack</button>
+                        <button onclick="defendMode()" class="btn btn-info">Defend</button>
+                        <button onclick="endBattle()" class="btn btn-secondary">End Battle</button>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Alliances & Power-ups -->
+                <div class="panel upgrades-panel">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" onclick="switchTab('alliances')">Alliances</button>
+                        <button class="tab-btn" onclick="switchTab('powerups')">Power-ups</button>
+                        <button class="tab-btn" onclick="switchTab('players')">Players</button>
+                    </div>
+
+                    <div id="alliancesTab" class="tab-content active">
+                        <h4>Allied Players</h4>
+                        <div id="alliesList" class="list-container"></div>
+                        <h4 style="margin-top: 20px;">Alliance Requests</h4>
+                        <div id="requestsList" class="list-container"></div>
+                    </div>
+
+                    <div id="powerupsTab" class="tab-content">
+                        <h4>Available Power-ups</h4>
+                        <div id="powerupsList" class="powerups-grid"></div>
+                    </div>
+
+                    <div id="playersTab" class="tab-content">
+                        <h4>Other Players</h4>
+                        <div id="playersList" class="list-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-footer">
+                <div id="turnInfo" class="turn-info">Turn: <span id="turnNumber">1</span></div>
+                <button onclick="endTurn()" class="btn btn-primary">End Turn</button>
+            </div>
+        </div>
+
+        <!-- Modal Dialogs -->
+        <div id="colonizeModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3>Colonize New Planet</h3>
+                <p>Cost: <strong>1000</strong> Credits</p>
+                <div id="colonizePlanets" class="planets-selection"></div>
+                <div class="modal-buttons">
+                    <button onclick="closeColonizeModal()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="powerupModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3 id="powerupTitle">Power-up Details</h3>
+                <p id="powerupDescription"></p>
+                <p id="powerupCost"></p>
+                <div class="modal-buttons">
+                    <button onclick="buyPowerup()" class="btn btn-primary">Purchase</button>
+                    <button onclick="closePowerupModal()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="allianceModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h3 id="allianceTitle">Alliance Request</h3>
+                <p id="allianceMessage"></p>
+                <div class="modal-buttons">
+                    <button id="acceptBtn" onclick="acceptAlliance()" class="btn btn-primary">Accept</button>
+                    <button id="denyBtn" onclick="denyAlliance()" class="btn btn-danger">Deny</button>
+                    <button id="cancelBtn" onclick="closeAllianceModal()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
